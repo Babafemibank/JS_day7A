@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Class Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    .book {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+    }
+    .borrowed {
+      color: red;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Library Books</h1>
+
+  <div id="books-container"></div>
+
+  <script>
+    class Book {
+      constructor(title, author, year) {
+        this.title = title;
+        this.author = author;
+        this.year = year;
+        this.isBorrowed = false;
+      }
+
+      getSummary() {
+        return `Book: ${this.title} by ${this.author} (${this.year})`;
+      }
+
+      borrowBook() {
+        if (!this.isBorrowed) {
+          this.isBorrowed = true;
+          return `You borrowed "${this.title}".`;
+        } else {
+          return `"${this.title}" is already borrowed.`;
+        }
+      }
+    }
+
+    const book1 = new Book("Jailed for Life", "Paul Oloyede", 2015);
+    const book2 = new Book("To Kill a Mockingbird", "Harper Lee", 1960);
+
+    const books = [book1, book2];
+
+    const container = document.getElementById("books-container");
+
+    
+    books.forEach((book, index) => {
+      const bookDiv = document.createElement("div");
+      bookDiv.className = "book";
+
+      const summary = document.createElement("p");
+      summary.textContent = book.getSummary();
+
+      const status = document.createElement("p");
+      status.className = "status";
+
+      const button = document.createElement("button");
+      button.textContent = "Borrow Book";
+
+      button.addEventListener("click", () => {
+        const message = book.borrowBook();
+        status.textContent = book.isBorrowed ? "Status: Borrowed" : "";
+        status.className = book.isBorrowed ? "borrowed" : "status";
+        alert(message);
+        button.disabled = book.isBorrowed;
+      });
+
+      bookDiv.appendChild(summary);
+      bookDiv.appendChild(button);
+      bookDiv.appendChild(status);
+      container.appendChild(bookDiv);
+    });
+  </script>
+
+</body>
+</html>
